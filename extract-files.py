@@ -22,6 +22,8 @@ namespace_imports = [
 blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/c2.dolby.client.so' : blob_fixup()
         .add_needed('dolbycodec_shim.so'),
+    'vendor/lib64/libqc2audio_hwaudiocodec.so' : blob_fixup()
+        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
